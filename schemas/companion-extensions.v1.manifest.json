@@ -60,7 +60,7 @@
     },
     "workflow": {
       "path": ".github/workflows/ecosystem-integration.yml",
-      "sha256": "927ba59718c79879f6b15620518301aa574f8eb9e4997c3a4f43ff5bba9d98bb"
+      "sha256": "822583a4b1fe2f6f6d88b041d34cba8f819f2aba2d5b5e043d36b63a155c2b4e"
     }
   },
   "integration_model": "explicit_normalized_digest_bound_outputs",
@@ -123,6 +123,6 @@
   },
   "workflow": {
     "path": ".github/workflows/ecosystem-docs.yml",
-    "sha256": "ae12828013e4ddc6c59acedd3d5465cbc751d65a5366be981c37cfa7dfaa8dd9"
+    "sha256": "6e0ddd58d19f12639bd759b4475447daaef41e271622ea8ab0a21b1142d2e928"
   }
 }

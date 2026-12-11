@@ -221,7 +221,7 @@ def test_release_workflow_scopes_attestation_authority_and_verifies_provenance()
     assert "actions: read" in text
     for marker in (
         "uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+        "uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
         "uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6",
         "uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
         "uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
