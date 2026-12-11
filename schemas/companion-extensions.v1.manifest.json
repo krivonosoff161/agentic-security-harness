@@ -28,11 +28,11 @@
   "integration_candidate": {
     "build_requirements_in": {
       "path": "requirements/build.in",
-      "sha256": "a6a966e99353bf10b44c86ef2b0266aa7c502589c9f6bf30b8a824b3a0b5e5e7"
+      "sha256": "2c2b054e83a44a7e0299106c77a8fd8441cf4ab5bdee7b64d2ecfae199d03ffa"
     },
     "build_requirements_lock": {
       "path": "requirements/build.txt",
-      "sha256": "d5c2394da5e7f48f2e231f5c92a7554c2f01ac28eff1c9bdb35bb97b38dbc264"
+      "sha256": "977ce0954f5f2601892c3c8613fc9d68ddcc1e0c6f107b3ede128b4ee9d26321"
     },
     "compatibility": {
       "path": "ecosystem/compatibility.json",
