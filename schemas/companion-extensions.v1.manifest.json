@@ -44,7 +44,7 @@
     },
     "development_requirements_lock": {
       "path": "requirements/dev.txt",
-      "sha256": "9bb59d67fb35d5b360595ae0373f44e50b0d9ecdd2083b9d8b8e51159cded2fc"
+      "sha256": "58b0a8543f30284e2af46817fee9eeac87ac550f7149394d586201e01d5237ce"
     },
     "documentation": {
       "path": "docs/ecosystem-integration-candidate.md",
