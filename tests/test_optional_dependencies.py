@@ -74,14 +74,15 @@ def test_document_agent_engine_requires_exact_supported_pin() -> None:
 
 
 def test_windows_colorama_input_keeps_exact_hashed_lock() -> None:
-    source = (ROOT / "requirements/dev.in").read_text(encoding="utf-8")
-    lock = (ROOT / "requirements/dev.txt").read_text(encoding="utf-8")
-    declared = re.search(r'^colorama==([^ ;]+) ; sys_platform == "win32"$', source, re.M)
-    assert declared is not None
-    locked = re.search(r"^colorama==([^\n]+)\n((?:[ \t]+[^\n]*\n)+)", lock, re.M)
-    assert locked is not None, "Windows pytest dependency must not vanish on a Linux lock update"
-    assert locked.group(1).rstrip(" \\") == declared.group(0).removeprefix("colorama==")
-    assert re.search(r"--hash=sha256:[0-9a-f]{64}", locked.group(2))
+    for group in ("build", "dev"):
+        source = (ROOT / f"requirements/{group}.in").read_text(encoding="utf-8")
+        lock = (ROOT / f"requirements/{group}.txt").read_text(encoding="utf-8")
+        declared = re.search(r'^colorama==([^ ;]+) ; sys_platform == "win32"$', source, re.M)
+        assert declared is not None, f"Windows colorama must remain declared in {group}.in"
+        locked = re.search(r"^colorama==([^\n]+)\n((?:[ \t]+[^\n]*\n)+)", lock, re.M)
+        assert locked is not None, f"Windows colorama must remain locked in {group}.txt"
+        assert locked.group(1).rstrip(" \\") == declared.group(0).removeprefix("colorama==")
+        assert re.search(r"--hash=sha256:[0-9a-f]{64}", locked.group(2))
 
 
 def test_multidict_lock_respects_current_aiohttp_upper_bound() -> None:
