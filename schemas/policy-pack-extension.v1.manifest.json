@@ -100,6 +100,6 @@
   "verdict_semantics": "advisory_only_no_allow_or_enforcement",
   "workflow": {
     "path": ".github/workflows/ecosystem-docs.yml",
-    "sha256": "ae12828013e4ddc6c59acedd3d5465cbc751d65a5366be981c37cfa7dfaa8dd9"
+    "sha256": "6e0ddd58d19f12639bd759b4475447daaef41e271622ea8ab0a21b1142d2e928"
   }
 }
