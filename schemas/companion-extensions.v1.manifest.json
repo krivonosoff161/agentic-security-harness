@@ -28,11 +28,11 @@
   "integration_candidate": {
     "build_requirements_in": {
       "path": "requirements/build.in",
-      "sha256": "a6a966e99353bf10b44c86ef2b0266aa7c502589c9f6bf30b8a824b3a0b5e5e7"
+      "sha256": "2c2b054e83a44a7e0299106c77a8fd8441cf4ab5bdee7b64d2ecfae199d03ffa"
     },
     "build_requirements_lock": {
       "path": "requirements/build.txt",
-      "sha256": "d5c2394da5e7f48f2e231f5c92a7554c2f01ac28eff1c9bdb35bb97b38dbc264"
+      "sha256": "977ce0954f5f2601892c3c8613fc9d68ddcc1e0c6f107b3ede128b4ee9d26321"
     },
     "compatibility": {
       "path": "ecosystem/compatibility.json",
@@ -44,7 +44,7 @@
     },
     "development_requirements_lock": {
       "path": "requirements/dev.txt",
-      "sha256": "9bb59d67fb35d5b360595ae0373f44e50b0d9ecdd2083b9d8b8e51159cded2fc"
+      "sha256": "58b0a8543f30284e2af46817fee9eeac87ac550f7149394d586201e01d5237ce"
     },
     "documentation": {
       "path": "docs/ecosystem-integration-candidate.md",
@@ -60,7 +60,7 @@
     },
     "workflow": {
       "path": ".github/workflows/ecosystem-integration.yml",
-      "sha256": "927ba59718c79879f6b15620518301aa574f8eb9e4997c3a4f43ff5bba9d98bb"
+      "sha256": "822583a4b1fe2f6f6d88b041d34cba8f819f2aba2d5b5e043d36b63a155c2b4e"
     }
   },
   "integration_model": "explicit_normalized_digest_bound_outputs",
@@ -123,6 +123,6 @@
   },
   "workflow": {
     "path": ".github/workflows/ecosystem-docs.yml",
-    "sha256": "ae12828013e4ddc6c59acedd3d5465cbc751d65a5366be981c37cfa7dfaa8dd9"
+    "sha256": "6e0ddd58d19f12639bd759b4475447daaef41e271622ea8ab0a21b1142d2e928"
   }
 }
