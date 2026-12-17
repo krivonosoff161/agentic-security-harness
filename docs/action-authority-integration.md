@@ -1,7 +1,27 @@
 # Optional Action Authority integration
 
+## Install the published adapter
+
+Use [Action Authority 0.4.0](https://pypi.org/project/agentic-action-authority/0.4.0/)
+to require approval for a specific document. In a clean Python 3.11 environment:
+
+```console
+python -m pip install "agentic-action-authority[harness]==0.4.0"
+python -m pip check
+```
+
+The extra selects Harness 1.14.2. Omit `[harness]` for the approval core alone.
+Neither installation signs a request. The host chooses the path and verifies
+the decision; the adapter can create a new file, not overwrite an existing one.
+For Agent Framework, use the [separate extra and supported platforms](https://github.com/krivonosoff161/agentic-action-authority/blob/89a031422520a7539d367fbbe9fbf3fde0a36a7b/docs/releases/v0.4.0.md).
+Check the [0.4.0 publication run](https://github.com/krivonosoff161/agentic-action-authority/actions/runs/40201452651)
+for this version. The suite's source lock below serves a different purpose:
+it lets contributors reproduce earlier integration checks.
+
+## Reproduce the 0.2.0 integration checks
+
 Agentic Action Authority is a [separately owned public repository](https://github.com/krivonosoff161/agentic-action-authority).
-Its standalone 0.2.0 source is tagged at
+The standalone 0.2.0 source is tagged at
 `d5462692c2e4788364788ebc3fc11458c5abaf1c` and is published on
 TestPyPI and [PyPI](https://pypi.org/project/agentic-action-authority/0.2.0/).
 Harness 1.14.2 is

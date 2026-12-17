@@ -147,7 +147,14 @@ def test_current_onboarding_separates_published_runtime_from_repository_evidence
 
 def test_action_authority_publication_keeps_release_and_current_source_pins_distinct() -> None:
     front = _read("README.md").split("## Document workflow", 1)[0]
-    assert "agentic-action-authority[harness]==0.2.0" in front
+    install = "agentic-action-authority[harness]==0.4.0"
+    assert install in front
+    assert "agentic-action-authority[harness]==0.2.0" not in front
+    guide_text = _read("docs/action-authority-integration.md")
+    current, historical = guide_text.split("## Reproduce the 0.2.0 integration checks")
+    assert install in current and "/actions/runs/40201452651" in current
+    assert "/actions/runs/39203940701" in historical
+    assert "/actions/runs/39203940701" not in current
     assert "agentic-security-harness==1.14.2" in front
     assert "4950321cda5c3f71b460cb4d35ec45073bc38449" not in front
     assert "281d4cb9c4620697f33005c6e0d628e41ff20fa0" not in front
@@ -165,6 +172,7 @@ def test_action_authority_publication_keeps_release_and_current_source_pins_dist
         "docs/roadmap.md",
     ):
         text = _read(path)
+        assert "0.4.0" in text
         assert "4950321cda5c3f71b460cb4d35ec45073bc38449" in text
         assert "d5462692c2e4788364788ebc3fc11458c5abaf1c" in text
 
