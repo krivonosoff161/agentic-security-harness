@@ -12,8 +12,11 @@ leaving that workflow **failed overall**. Separate read-only cross-index run
 rebuild or re-upload. The [release record](releases/v1.14.2.md) binds the
 subjects and preserves this distinction.
 
-The optional [Action Authority integration](action-authority-integration.md)
-remains separately owned. The published Harness 1.14.2 tag locked
+For new installations, see the [Action Authority 0.4.0 adapter](action-authority-integration.md#install-the-published-adapter).
+It is a separate package. The following source pins reproduce earlier checks
+and do not select the version that a user installs.
+
+The published Harness 1.14.2 tag locked
 `4950321cda5c3f71b460cb4d35ec45073bc38449`; this later current-main
 source-lock reconciliation advances to the separate Action Authority 0.2.0 tag
 `d5462692c2e4788364788ebc3fc11458c5abaf1c` without changing the

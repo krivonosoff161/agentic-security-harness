@@ -9,7 +9,9 @@ separately owned approval product. The immutable 1.14.2 tag locked
 source lock advances to tagged `d5462692c2e4788364788ebc3fc11458c5abaf1c`
 without altering published bytes. No core code is copied
 into Harness and no new base dependency or functional-chain member is added.
-Standalone 0.2.0 is published on both indexes with the same wheel hash;
+For new installations see [Action Authority 0.4.0](action-authority-integration.md#install-the-published-adapter).
+The following results refer to the earlier source pin.
+Standalone 0.2.0 was published on both indexes with the same wheel hash;
 its optional file adapter passed installed core 29 / adapter 93 checks on
 Windows and Linux against published Harness 1.14.2 in the successful
 TestPyPI `39203686111` and PyPI `39203940701` runs. The 0.1.1 publication

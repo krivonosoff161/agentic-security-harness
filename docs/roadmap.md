@@ -7,7 +7,9 @@ The release tag locked Action Authority source
 `4950321cda5c3f71b460cb4d35ec45073bc38449`; the later current-main
 integration lock advances to `d5462692c2e4788364788ebc3fc11458c5abaf1c`
 without changing published bytes.
-Standalone 0.2.0 is published on TestPyPI and PyPI; it adds the public
+For new installations see [Action Authority 0.4.0](action-authority-integration.md#install-the-published-adapter).
+The following checks cover the older source pin only.
+Standalone 0.2.0 was published on TestPyPI and PyPI; it added the public
 `DocumentHost` onboarding facade while its optional file adapter continues to
 reuse the Harness 1.14.2 guarded writer. Index-installed core 29 / adapter 93
 checks passed on Windows and Linux with zero skips. The existing six-component
