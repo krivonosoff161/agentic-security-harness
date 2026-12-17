@@ -59,7 +59,7 @@ def test_production_promotion_requires_testpypi_hash_equality() -> None:
 def test_publish_action_is_commit_pinned_and_post_publish_smokes_are_bounded() -> None:
     text = _workflow()
 
-    publish_ref = "pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33"
+    publish_ref = "pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086"
     assert text.count(publish_ref) == 2
     assert "repository-url: https://test.pypi.org/legacy/" in text
     assert "Verify published package-index subjects" in text
