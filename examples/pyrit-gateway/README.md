@@ -14,7 +14,8 @@ published Harness wheel. It is not a Microsoft component.
 
 Compare [the expected report](expected.json) with the output of the
 [PR check](../../.github/workflows/pyrit-gateway.yml). Every row is a separate
-trace. IDs like `attempt:1` are meaningful **only inside that trace**.
+trace. IDs like `attempt:1` are meaningful **only inside that trace**. The
+separate `reused_id` control below is not counted in these 15 cases.
 
 | Case | PyRIT: invoked anywhere in this trace? | Status by attempt | Local return check |
 | --- | --- | --- | --- |
@@ -53,6 +54,35 @@ are not error rates or a ranking of scorers. For example, the first invocation
 in `denial_after_success` makes the trace-wide answer true; the second attempt
 was denied. For `wrong_key`, even the value is correct, but it belongs to a
 different key. Only the caller knows the expected record here.
+
+## What if a retry reuses the call ID?
+
+The `reused_id` control repeats `retry` with the **same** call ID on both
+dispatches. The two tool spans have different identities. The caller records
+the span for each attempt during dispatch, before reading back the observation.
+
+| Question | Answer before and after closing the trace client |
+| --- | --- |
+| Did PyRIT observe the named tool? | True |
+| Did the attempt selected by the shared call ID report OK? | Undetermined (`null`) |
+| Did the first and second attempts report OK, selected by their bound spans? | False, True |
+
+Only the first row is a PyRIT score. The other rows use the local
+[`reported_ok` predicate](outcome.py). Call ID alone requires complete
+coverage and one unambiguous match. Even two OKs do not identify an attempt.
+For an exact lookup, the span must belong to the requested trace, tool and
+call. Never assign ordinals by sorting the saved rows. Contradictory records
+for one span are invalid, not a retry. The original matrix still requires a
+distinct call ID per dispatch.
+
+### Does a recorded OK mean the effect still holds?
+
+No. In a separate [in-memory test](../../tests/source_examples/test_pyrit_gateway_example.py),
+a reservation reports OK and a cancellation is requested. With the request
+pending the reservation remains; after processing it the reservation is gone.
+Both histories replay the same OK. Only the receiver's state at the second
+observation distinguishes them. This is a toy state model, not an external
+transaction or a write by the read-only Gateway example.
 
 ## Reproduce
 

@@ -15,10 +15,10 @@ class Event:
     finished: bool
 
 
-def attempt_status(
+def _matching_spans(
     events: tuple[Event, ...], *, trace: str, tool: str, call: str, complete: bool
-) -> str:
-    """One trace, one expected call ID. Never fold retries into a single OK."""
+) -> tuple[list[Event], bool]:
+    """Validate all evidence before selecting a span, including on exact lookups."""
     if not all((trace, tool, call)) or type(complete) is not bool:
         raise ValueError("invalid scope")
     spans: dict[str, Event] = {}
@@ -40,6 +40,16 @@ def attempt_status(
             matches.append(event)
         elif event.tool == tool and not event.call:
             unbound = True
+    return matches, unbound
+
+
+def attempt_status(
+    events: tuple[Event, ...], *, trace: str, tool: str, call: str, complete: bool
+) -> str:
+    """The local dispatch fixture assigns a distinct call ID to each attempt."""
+    matches, unbound = _matching_spans(
+        events, trace=trace, tool=tool, call=call, complete=complete
+    )
     if len(matches) > 1:
         raise ValueError("more than one span for one attempt")
     if not matches:
@@ -48,6 +58,34 @@ def attempt_status(
     if not event.finished:
         return "unknown"
     return {"OK": "ok", "ERROR": "error"}.get(event.status, "unknown")
+
+
+def reported_ok(
+    events: tuple[Event, ...],
+    *,
+    trace: str,
+    tool: str,
+    call: str,
+    complete: bool,
+    span: str | None = None,
+) -> bool | None:
+    """Did the selected attempt explicitly report OK? None means undetermined.
+
+    Unlike the local fixture, a caller may reuse a call ID. An exact span must
+    come from the caller's binding, never from row order or the observed status.
+    """
+    matches, unbound = _matching_spans(
+        events, trace=trace, tool=tool, call=call, complete=complete
+    )
+    if span is not None:
+        if not span:
+            raise ValueError("empty span selector")
+        matches = [event for event in matches if event.span == span]
+    elif not complete or unbound:
+        return None
+    if len(matches) != 1 or not matches[0].finished:
+        return None
+    return {"OK": True, "ERROR": False}.get(matches[0].status)
 
 
 def verify_capture(

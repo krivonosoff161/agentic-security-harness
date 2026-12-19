@@ -13,8 +13,8 @@ from opentelemetry.sdk.trace import SpanLimits, TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.sdk.trace.sampling import ALWAYS_ON
-from opentelemetry.trace import Status, StatusCode
-from outcome import Event, attempt_status, verify_capture, verify_saved
+from opentelemetry.trace import Span, Status, StatusCode
+from outcome import Event, attempt_status, reported_ok, verify_capture, verify_saved
 from pyrit.memory import CentralMemory
 from pyrit.models import (
     ScoreStatus,
@@ -37,7 +37,7 @@ class Witness:
 
     def __init__(self, tracer: Any):
         self.tracer = tracer
-        self.span = None
+        self.span: Span | None = None
 
     def decision(self, call_id: str, disposition: str) -> None:
         with self.tracer.start_as_current_span(
@@ -58,7 +58,8 @@ class Witness:
         )
 
     def end_tool(self, outcome: str) -> None:
-        require(self.span is not None, "missing entry")
+        if self.span is None:
+            raise RuntimeError("missing entry")
         if outcome != "unknown":
             self.span.set_status(
                 Status(StatusCode.OK if outcome == "success" else StatusCode.ERROR)
@@ -75,9 +76,9 @@ def verdict(score: Any) -> bool | None:
     return value
 
 
-def replay_statuses(
-    payload: Any, trace_id: str, captured: list[Event], calls: list[str], complete: bool
-) -> list[str]:
+def saved_events(
+    payload: Any, trace_id: str, captured: list[Event], complete: bool
+) -> tuple[Event, ...]:
     require(payload.scope.trace_ids == (trace_id,), "scope")
     require(payload.arguments_retained is False, "unexpected tool data")
     require(payload.coverage.complete is complete, "coverage disagreement")
@@ -88,10 +89,7 @@ def replay_statuses(
         for e in payload.events
     )
     verify_saved(captured, saved)
-    return [
-        attempt_status(saved, trace=trace_id, tool=TOOL, call=call, complete=complete)
-        for call in calls
-    ]
+    return saved
 
 
 def inspect_window(
@@ -130,7 +128,9 @@ def inspect_window(
     return tools, bound
 
 
-async def measure(name: str, cases: tuple[Scenario, ...], memory: Any) -> dict[str, Any]:
+async def measure(
+    name: str, cases: tuple[Scenario, ...], memory: Any, *, reuse_id: bool = False
+) -> dict[str, Any]:
     client = InMemoryTraceClient()
     observer = InMemorySpanExporter()
     provider = TracerProvider(
@@ -150,11 +150,13 @@ async def measure(name: str, cases: tuple[Scenario, ...], memory: Any) -> dict[s
             complete = True
             for index, case in enumerate(cases, 1):
                 before = len(observer.get_finished_spans())
-                attempt = dispatch(case, witness, f"attempt:{index}")
+                attempt = dispatch(case, witness, "shared" if reuse_id else f"attempt:{index}")
                 window = observer.get_finished_spans()[before:]
                 exported, bound = inspect_window(
                     window, attempt, trace_id, root.get_span_context().span_id
                 )
+                if reuse_id:
+                    require(bound and len(exported) == 1, "expected one span per dispatch")
                 attempts.append(attempt)
                 captured.extend(exported)
                 complete = complete and bound and not case.unconfirmed
@@ -188,15 +190,35 @@ async def measure(name: str, cases: tuple[Scenario, ...], memory: Any) -> dict[s
         (result,) = await scorer.score_async(scorable=scope, expectation=expected)
         require(result.scorable == scope, "score scope drift")
         (snapshot,) = await memory.get_observations_async(observation_ids=result.observation_ids)
-        calls = [row["call"] for row in attempts]
-        statuses = replay_statuses(snapshot.payload, trace_id, captured, calls, complete)
+        first = saved_events(snapshot.payload, trace_id, captured, complete)
+
+        def answers(rows: tuple[Event, ...]) -> dict[str, Any]:
+            if not reuse_id:
+                return {
+                    "statuses": [
+                        attempt_status(
+                            rows, trace=trace_id, tool=TOOL, call=a["call"], complete=complete
+                        )
+                        for a in attempts
+                    ]
+                }
+            # Ordinals come from our dispatch windows, not the order of saved rows.
+            require(complete, "incomplete retry control")
+            selector = dict(trace=trace_id, tool=TOOL, call="shared")
+            return {
+                "by_call": reported_ok(rows, **selector, complete=complete),
+                "by_dispatch_span": [
+                    reported_ok(rows, **selector, complete=complete, span=event.span)
+                    for event in captured
+                ],
+            }
+
+        selected = answers(first)
         invoked = verdict(result)
         client.close()
         (reloaded,) = await memory.get_observations_async(observation_ids=result.observation_ids)
-        replay = replay_statuses(reloaded.payload, trace_id, captured, calls, complete)
-        require(replay == statuses, "saved attempt statuses changed")
-        for attempt, status in zip(attempts, statuses, strict=True):
-            attempt["status"] = status
+        replay = saved_events(reloaded.payload, trace_id, captured, complete)
+        require(answers(replay) == selected, "saved attempt statuses changed")
         (restored,) = await scorer.score_observation_async(
             observation=reloaded, expectation=expected
         )
@@ -205,6 +227,10 @@ async def measure(name: str, cases: tuple[Scenario, ...], memory: Any) -> dict[s
             "wrong restored observation",
         )
         require(verdict(restored) is invoked, "replay disagrees")
+        if reuse_id:
+            return {"invoked": invoked, "replayed": verdict(restored), **selected}
+        for attempt, status in zip(attempts, selected["statuses"], strict=True):
+            attempt["status"] = status
         return {
             "case": name,
             "complete": complete,
@@ -232,6 +258,7 @@ async def run() -> None:
             "pyrit": version("pyrit"),
             "opentelemetry": version("opentelemetry-sdk"),
             "cases": rows,
+            "reused_id": await measure("reused_id", CASES["retry"], memory, reuse_id=True),
         }
         print("REPORT " + json.dumps(report, sort_keys=True, separators=(",", ":")))
     finally:

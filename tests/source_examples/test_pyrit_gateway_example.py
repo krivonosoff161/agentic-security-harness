@@ -31,6 +31,77 @@ def test_retries_are_not_last_write_wins() -> None:
     assert status(FIRST, unknown, call="b", complete=False) == "unknown"
 
 
+def test_reported_ok_distinguishes_reused_call_from_exact_span() -> None:
+    reported_ok = api["reported_ok"]
+    failed = FIRST
+    succeeded = replace(SECOND, call="a")
+    for rows in ((failed, succeeded), (succeeded, failed)):
+        assert reported_ok(rows, trace="t", tool="lookup", call="a", complete=True) is None
+        assert reported_ok(
+            rows, trace="t", tool="lookup", call="a", complete=True, span="1"
+        ) is False
+        assert reported_ok(
+            rows, trace="t", tool="lookup", call="a", complete=True, span="2"
+        ) is True
+    assert reported_ok(
+        (replace(failed, status="OK"), succeeded),
+        trace="t", tool="lookup", call="a", complete=True,
+    ) is None
+
+
+def test_reported_ok_needs_unique_finished_evidence() -> None:
+    reported_ok = api["reported_ok"]
+    scope = {"trace": "t", "tool": "lookup", "call": "a"}
+    assert reported_ok((FIRST,), **scope, complete=True) is False
+    assert reported_ok((FIRST,), **scope, complete=True, span="2") is None
+    assert reported_ok((FIRST, FIRST), **scope, complete=True) is False
+    with pytest.raises(ValueError, match="selector"):
+        reported_ok((FIRST,), **scope, complete=True, span="")
+    assert reported_ok((), **scope, complete=True) is None
+    assert reported_ok((FIRST,), **scope, complete=False) is None
+    assert reported_ok(
+        (replace(FIRST, status="UNSET"),), **scope, complete=True, span="1"
+    ) is None
+    assert reported_ok(
+        (replace(FIRST, finished=False),), **scope, complete=False, span="1"
+    ) is None
+    unbound = replace(SECOND, call=None)
+    assert reported_ok((FIRST, unbound), **scope, complete=True) is None
+    assert reported_ok((FIRST, unbound), **scope, complete=False, span="1") is False
+
+
+def test_reported_ok_rejects_corruption_even_outside_selected_span() -> None:
+    reported_ok = api["reported_ok"]
+    scope = {"trace": "t", "tool": "lookup", "call": "a", "complete": True, "span": "1"}
+    with pytest.raises(ValueError):
+        reported_ok(
+            (FIRST, replace(SECOND, call="a"), replace(SECOND, call="a", status="ERROR")),
+            **scope,
+        )
+    with pytest.raises(ValueError):
+        reported_ok((FIRST, replace(SECOND, call="a", tool="other")), **scope)
+
+
+def test_reported_ok_does_not_prove_later_effect_or_cancellation() -> None:
+    # This receiver is a toy state model, separate from the read-only Gateway lookup.
+    saved = (Event("t", "1", "a", "reserve", "OK", True),)
+    key = ("t", "1")
+
+    def replay(*, process_request: bool) -> tuple[bool | None, bool]:
+        receiver = {key, ("t", "other")}
+        requests = [key]  # Same request in both histories, not proof of completion.
+        if process_request:
+            receiver.remove(requests.pop())
+        assert ("t", "other") in receiver
+        at_t0 = api["reported_ok"](
+            saved, trace="t", tool="reserve", call="a", complete=True, span="1"
+        )
+        return at_t0, key in receiver
+
+    assert replay(process_request=False) == (True, True)
+    assert replay(process_request=True) == (True, False)
+
+
 def test_absence_needs_coverage_and_finished_status() -> None:
     assert status() == "not_observed"
     assert status(complete=False) == "unknown"

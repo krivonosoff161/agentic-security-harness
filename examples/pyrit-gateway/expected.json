@@ -303,5 +303,11 @@
         }
       ]
     }
-  ]
+  ],
+  "reused_id": {
+    "invoked": true,
+    "replayed": true,
+    "by_call": null,
+    "by_dispatch_span": [false, true]
+  }
 }
