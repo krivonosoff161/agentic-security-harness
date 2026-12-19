@@ -14,6 +14,7 @@ what the current public artifacts support and what they do not support.
 | [Private/public evidence boundary](../private-public-evidence-boundary.md) | What local-model campaign fields may be public, what stays private, and why hash commitments require separate owner-side reconciliation. |
 | [Agentic rule-violation back-pass](../agentic-rule-violation-backpass.md) | Shipped contours reviewed through entry vector, propagation path, timing window, controls, and residual risk. |
 | [Scenario matrix](scenario-matrix.md) | What scenario families exist and what topology each one tests. |
+| [Gateway × PyRIT](../../examples/pyrit-gateway/README.md) | A retry can succeed after a failure. Compare the trace-wide invocation score with each attempt and its returned value. |
 | [Semantic propagation defense model](../semantic-propagation-defense-model.md) | Worker-to-chief semantic drift controls, ablation matrix, and public/private boundary. |
 | [Local swarm defense contour](../local-swarm-defense-contour.md) | Four-family defensive contour for semantic drift, propagation, consensus laundering, and benign-framed leaks. |
 | [Tool-output authority campaign](../tool-authority-campaign.md) | Deterministic model for the boundary that tool output is data, not authority. |

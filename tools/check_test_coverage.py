@@ -19,11 +19,17 @@ REPORTS = (
 def _identity(classname: str, name: str) -> tuple[str, bool]:
     if not classname:
         normalized = name.replace("\\", "/")
-        if normalized.startswith("tests/test_") and normalized.endswith(".py"):
-            return normalized, True
-        parts = name.split(".")
-        if len(parts) == 2 and parts[0] == "tests" and parts[1].startswith("test_"):
-            return "tests/" + parts[1] + ".py", True
+        if normalized.startswith("tests/") and normalized.endswith(".py"):
+            parts = normalized.removesuffix(".py").split("/")
+        else:
+            parts = name.split(".")
+        if (
+            len(parts) >= 2
+            and parts[0] == "tests"
+            and all(part.isidentifier() for part in parts)
+            and parts[-1].startswith("test_")
+        ):
+            return "/".join(parts) + ".py", True
         raise ValueError(f"unrecognized module skip identity: {name!r}")
     prefix = classname.split(".")
     for index, part in enumerate(prefix):
@@ -35,7 +41,8 @@ def _identity(classname: str, name: str) -> tuple[str, bool]:
 def verify_coverage(report_dir: Path, tests_root: Path) -> dict[str, int]:
     expected_modules = {
         path.relative_to(tests_root.parent).as_posix()
-        for path in tests_root.glob("test_*.py")
+        for path in tests_root.rglob("test_*.py")
+        if path.is_file()
     }
     if not expected_modules:
         raise ValueError("no expected test modules")

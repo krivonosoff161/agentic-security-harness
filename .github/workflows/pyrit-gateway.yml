@@ -1,0 +1,47 @@
+name: PyRIT Gateway example
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/pyrit-gateway.yml"
+      - "examples/pyrit-gateway/**"
+      - "requirements/build.txt"
+      - "src/agentic_security_harness/**"
+      - "tests/source_examples/test_pyrit_gateway_example.py"
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    name: PyRIT 1.2.1 / Windows x64 / Python 3.11
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          architecture: x64
+      - name: Create a separate environment
+        run: |-
+          python -I -m venv .venv-pyrit
+      - name: Prepare hash-locked build tools
+        run: |-
+          .\.venv-pyrit\Scripts\python.exe -I -m pip --isolated install --disable-pip-version-check --no-compile --only-binary=:all: --require-hashes -r requirements/build.txt
+      - name: Build only the pinned ecoji source archive (no index or build isolation)
+        run: |-
+          .\.venv-pyrit\Scripts\python.exe -I -m pip --isolated install --disable-pip-version-check --no-compile --no-build-isolation --no-cache-dir --no-index --no-deps --require-hashes -r examples/pyrit-gateway/ecoji-source.txt
+      - name: Install pinned wheels
+        run: |-
+          .\.venv-pyrit\Scripts\python.exe -I -m pip --isolated install --disable-pip-version-check --no-compile --only-binary=:all: --require-hashes -r examples/pyrit-gateway/requirements-windows-py311.txt
+      - name: Check dependency closure
+        run: |-
+          .\.venv-pyrit\Scripts\python.exe -I -m pip --isolated check
+      - name: Run twice and compare live and replayed observations with the matrix
+        run: |-
+          .\.venv-pyrit\Scripts\python.exe -I -B -X utf8 -S examples/pyrit-gateway/check.py

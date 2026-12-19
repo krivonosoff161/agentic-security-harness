@@ -491,6 +491,7 @@ The README is the front door; deeper contracts live in `docs/`:
 | How are changes reviewed? | [Git evidence workflow](docs/git-evidence-workflow.md) |
 | How can an external agent host record and evaluate observations? | [Agent Host Adapter SDK](docs/agent-host-adapter.md) |
 | How can I run the local policy gateway and MCP/OpenAI-compatible demo? | [Runtime Gateway synthetic contour](docs/runtime-gateway.md) |
+| Did a tool run, did it finish, and was the result right? | [PyRIT Gateway example](examples/pyrit-gateway/README.md) (optional, source only) |
 | How are provider tool-call envelopes normalized without credentials? | [Provider-neutral tool-call adapters](docs/provider-tool-adapters.md) |
 | How can native Ollama output reach Quarantine and a pure Gateway decision without dispatch? | [Native Ollama adapter (published in 1.6.0)](docs/ollama-quarantine-adapter.md) |
 | How do optional components exchange validated observations and findings? | [Extension SDK V1](docs/extension-sdk.md) |
