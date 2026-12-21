@@ -1,7 +1,7 @@
 {
   "cli": {
     "path": "src/agentic_security_harness/cli.py",
-    "sha256": "72146ac84a17220ee0ba47e5d9ef76758f1ce4fed65c6defb6ec2ce676daee02"
+    "sha256": "d0e5dc41e66c6b56dc6405532cc3752da2b0b26bbb154aee4577602502f218af"
   },
   "cli_authority_tests": {
     "path": "tests/test_cli_authority.py",
@@ -26,7 +26,7 @@
   },
   "extension_sdk_contract": {
     "path": "schemas/extension-sdk.v1.manifest.json",
-    "sha256": "183f64bcde056a2d5025f05879197adbac7470f55e3eece37b1516767e8b7992"
+    "sha256": "495bb26f59d8cb977e1f5a8c2d53d1bed34f19e05e38e431fd7c7c92753340bd"
   },
   "generator": {
     "path": "tools/policy_pack_extension_contracts.py",

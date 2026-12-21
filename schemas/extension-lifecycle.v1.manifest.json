@@ -33,7 +33,7 @@
     },
     {
       "path": "src/agentic_security_harness/cli.py",
-      "sha256": "72146ac84a17220ee0ba47e5d9ef76758f1ce4fed65c6defb6ec2ce676daee02"
+      "sha256": "d0e5dc41e66c6b56dc6405532cc3752da2b0b26bbb154aee4577602502f218af"
     },
     {
       "path": "src/agentic_security_harness/extension_distribution.py",
@@ -49,7 +49,7 @@
     },
     {
       "path": "src/agentic_security_harness/safe_io.py",
-      "sha256": "98f2c61a8bb30b0a30729b45085c255bb7d5c1d391111fb140008187fef4d07e"
+      "sha256": "bdc57c02ae84260c09cc54c9cc9f7478a545a9faf52ec219f2f8b0774aed2eac"
     }
   ],
   "sandboxed": false,
