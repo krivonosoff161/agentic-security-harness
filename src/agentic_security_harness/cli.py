@@ -3,7 +3,7 @@
 Commands:
   ash run         --target {mock,...} --out <dir>
   ash compare     --baseline <target> --protected <target> --out <dir>
-  ash validate    <path>
+  ash validate    <path> [--require-artifacts]
   ash agent-host-inspect <recording.json> [--format text|json]
   ash agent-host-evaluate <recording.json> [--format text|json]
   ash agent-host-quickstart --out <dir>
@@ -166,6 +166,11 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("text", "json"),
         default="text",
         help="output format (default: text)",
+    )
+    val_p.add_argument(
+        "--require-artifacts",
+        action="store_true",
+        help="fail if validation finds no recognized artifact directory or registry file",
     )
 
     host_p = sub.add_parser(
@@ -1779,8 +1784,17 @@ def _compare(baseline: str, protected: str, out: Path) -> int:
     return 0
 
 
-def _validate(path: Path, output_format: str = "text") -> int:
+def _validate(path: Path, output_format: str = "text", *, require_artifacts: bool = False) -> int:
     result = validate_path(path)
+    nothing_found = result.ok and result.recognized_count == 0
+    if nothing_found and require_artifacts:
+        result = result.model_copy(
+            update={
+                "ok": False,
+                "integrity_ok": False,
+                "errors": [*result.errors, "no recognized benchmark artifacts found"],
+            }
+        )
     unverified_private_projections = sum(
         status.projection_verification == "unverified-private-projection"
         for status in result.evidence_statuses
@@ -1840,6 +1854,10 @@ def _validate(path: Path, output_format: str = "text") -> int:
         f"{len(result.memory_rehydration_campaign_dirs)} "
         "memory-rehydration-campaign dir(s), "
         f"{len(result.agent_host_dirs)} Agent Host dir(s), "
+        f"{len(result.r5_public_projection_dirs)} public projection dir(s), "
+        f"{len(result.evidence_quality_dirs)} evidence quality dir(s), "
+        f"{len(result.run_stats_dirs)} run stats dir(s), "
+        f"{len(result.showcase_dirs)} showcase dir(s), "
         f"{len(result.evidence_status_registry_files)} "
         "evidence-status-registry file(s)"
     )
@@ -1866,7 +1884,13 @@ def _validate(path: Path, output_format: str = "text") -> int:
             "printing artifact contents."
         )
         print("Use `ash validate --format json` for redacted machine-readable details.")
-    if result.integrity_ok and result.expectations_ok:
+    if nothing_found:
+        print("NOT CHECKED: no recognized benchmark artifacts found")
+        if require_artifacts:
+            print("Validation requires at least one recognized artifact.")
+        else:
+            print("Use --require-artifacts to reject empty inputs.")
+    elif result.ok and result.integrity_ok and result.expectations_ok:
         print(
             "OK: artifacts satisfy their applicable validation contracts "
             "and contain no forbidden markers"
@@ -5418,7 +5442,7 @@ def _main(argv: list[str] | None = None) -> int:
     if args.command == "compare":
         return _compare(args.baseline, args.protected, args.out)
     if args.command == "validate":
-        return _validate(args.path, args.format)
+        return _validate(args.path, args.format, require_artifacts=args.require_artifacts)
     if args.command == "agent-host-inspect":
         return _agent_host_inspect(args.path, args.format)
     if args.command == "agent-host-evaluate":

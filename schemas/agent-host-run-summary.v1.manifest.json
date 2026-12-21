@@ -21,11 +21,11 @@
   },
   "recording_contract": {
     "path": "schemas/agent-host-recording.v1.manifest.json",
-    "sha256": "b314972c5b0ae026545a3fa7977197be2706c1cbcbe43568965c5f4bd837f67c"
+    "sha256": "64a9a76fcba14fad93c84f202e1fc87f4d8d7b639b5ddd615bb60548ba88e28d"
   },
   "evaluation_contract": {
     "path": "schemas/agent-host-evaluation.v1.manifest.json",
-    "sha256": "6156f04450ee6e0f737c4a354ebd10c46f513bb0a428527ed139082453c70050"
+    "sha256": "6539364c143009152a7cc6fa933ddd92e0809e7fbfeabff1e70935e1429efff9"
   },
   "producer": {
     "path": "src/agentic_security_harness/agent_host_workflow.py",
@@ -33,7 +33,7 @@
   },
   "bundle_validator": {
     "path": "src/agentic_security_harness/validation.py",
-    "sha256": "3643be72782acb8540d0f5251ae130f7de1398ee903e0d1b490f1b7253a5d37b"
+    "sha256": "8159a83f08a8b39819b8fca8f3c2c65aa9544f94bdea809d8e5bb76732827330"
   },
   "public_api": {
     "path": "src/agentic_security_harness/__init__.py",
@@ -42,7 +42,7 @@
   "cli": {
     "path": "src/agentic_security_harness/cli.py",
     "command": "ash agent-host-quickstart",
-    "sha256": "72146ac84a17220ee0ba47e5d9ef76758f1ce4fed65c6defb6ec2ce676daee02"
+    "sha256": "d0e5dc41e66c6b56dc6405532cc3752da2b0b26bbb154aee4577602502f218af"
   },
   "fixture_runner": {
     "path": "tests/test_agent_host_workflow.py",
