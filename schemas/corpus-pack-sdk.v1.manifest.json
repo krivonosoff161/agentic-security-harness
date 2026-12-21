@@ -53,7 +53,7 @@
     },
     {
       "path": "src/agentic_security_harness/safe_io.py",
-      "sha256": "98f2c61a8bb30b0a30729b45085c255bb7d5c1d391111fb140008187fef4d07e"
+      "sha256": "bdc57c02ae84260c09cc54c9cc9f7478a545a9faf52ec219f2f8b0774aed2eac"
     }
   ],
   "schema_version": "harness-corpus-pack-contract-manifest-v1.0",
