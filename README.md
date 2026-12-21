@@ -369,8 +369,12 @@ not a production safety claim.
 ![Rendered comparison report table](docs/images/comparison-table.png)
 
 Inspect the committed before/after example in
-[`examples/comparison-report/`](examples/comparison-report/) or validate every public
-example locally:
+[`examples/comparison-report/`](examples/comparison-report/). If you installed
+only the package, run `ash validate reports/quickstart` after the quickstart above.
+
+From the repository root, check the reports the validator recognizes and the
+evidence registry. These commands do not run the example scripts or tell you
+whether every expected report is present:
 
 ```bash
 ash validate examples/
