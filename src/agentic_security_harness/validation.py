@@ -124,6 +124,15 @@ class ValidationResult(BaseModel):
     evidence_status_registry_files: list[str] = Field(default_factory=list)
     evidence_statuses: list[ValidatedEvidenceStatus] = Field(default_factory=list)
 
+    @property
+    def recognized_count(self) -> int:
+        """Count recognized units, including invalid ones, not status annotations."""
+        return sum(
+            len(getattr(self, name))
+            for name in type(self).model_fields
+            if name.endswith("_dirs") or name == "evidence_status_registry_files"
+        )
+
     def _err(self, msg: str) -> None:
         self.errors.append(msg)
         self.integrity_ok = False

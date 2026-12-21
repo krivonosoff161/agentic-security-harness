@@ -13,6 +13,21 @@ models and consistency checks. `ash validate` remains the authoritative validato
 because it also checks corpus consistency, schema registry compatibility, standards
 mapping, and forbidden marker scans.
 
+## Require input in a validation job
+
+A directory with no recognized artifacts produces a warning and exits zero by
+default. That is not a successful check of a report. A loose JSON file in a
+directory, such as a separate observation, is not a Harness bundle.
+
+When a job must check at least one artifact, use
+`ash validate examples --require-artifacts --format json`. With no recognized
+input, the command exits 1 and reports `ok: false`. An invalid artifact still
+fails its usual checks. An unrelated empty folder next to a valid bundle still
+emits a warning. A directly supplied evidence status registry also counts.
+The flag does not require every file to be recognized or prove an action occurred.
+Check `ash validate --help` for availability; this option is not in the published
+1.14.2 wheel.
+
 ## Artifacts
 
 | Artifact | Schema kind | Current `schema_version` | Written by | Validated by |
