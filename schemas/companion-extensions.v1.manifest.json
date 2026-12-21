@@ -14,7 +14,7 @@
   "execution_model": "explicit_in_process_not_sandboxed",
   "extension_sdk_contract": {
     "path": "schemas/extension-sdk.v1.manifest.json",
-    "sha256": "183f64bcde056a2d5025f05879197adbac7470f55e3eece37b1516767e8b7992"
+    "sha256": "495bb26f59d8cb977e1f5a8c2d53d1bed34f19e05e38e431fd7c7c92753340bd"
   },
   "generator": {
     "path": "tools/companion_extension_contracts.py",

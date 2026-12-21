@@ -18,7 +18,7 @@
   "cli": {
     "path": "src/agentic_security_harness/cli.py",
     "command": "ash agent-host-inspect",
-    "sha256": "72146ac84a17220ee0ba47e5d9ef76758f1ce4fed65c6defb6ec2ce676daee02"
+    "sha256": "d0e5dc41e66c6b56dc6405532cc3752da2b0b26bbb154aee4577602502f218af"
   },
   "fixture_runner": {
     "path": "tests/test_agent_host_adapter.py",
