@@ -40,11 +40,11 @@
     },
     "development_requirements_in": {
       "path": "requirements/dev.in",
-      "sha256": "4cc009a8e92f2725dc2bbecb202c5abae79a6879faec09de5d272ca0a74edd78"
+      "sha256": "7257e1b117765f042d8d9fa45270e40ad65db2c42448a22141e7e19852a821ab"
     },
     "development_requirements_lock": {
       "path": "requirements/dev.txt",
-      "sha256": "557ce55be8a54da08fbc66d0e4297fab1b5864cc26cafe2f1a3b6faf35873f1e"
+      "sha256": "810aa968855c6b1a24752f67ac8923b7f8f17c3768ed89bd209ee631cddd3436"
     },
     "documentation": {
       "path": "docs/ecosystem-integration-candidate.md",
