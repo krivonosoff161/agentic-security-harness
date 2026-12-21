@@ -307,13 +307,44 @@ def _remediation_section(remediation: dict | None) -> str:
 # --------------------------------------------------------------------------- compare
 
 
+def _recorded_patterns(card: dict) -> set[str]:
+    """A repeated or missing ID cannot establish one-to-one coverage."""
+    ids = card.get("passed_patterns", []) + card.get("failed_patterns", [])
+    unique = set(ids)
+    if len(unique) != len(ids) or len(ids) != card.get("total_traces") or "" in unique:
+        return set()
+    return unique
+
+
+def _comparison_note(base: dict, prot: dict, before: int, after: int) -> str:
+    ids = _recorded_patterns(base)
+    if not ids or ids != _recorded_patterns(prot):
+        return (
+            "Not comparable: both scorecards must record the same nonempty set of "
+            "pattern IDs exactly once."
+        )
+
+    delta = after - before
+    if delta < 0:
+        label = "Findings reduced"
+    elif delta > 0:
+        label = "Findings increased"
+    else:
+        label = "Finding count unchanged"
+
+    note = f"{label}: <strong>{before} -> {after} ({delta:+d})</strong>."
+    if set(base.get("failed_patterns", [])) != set(prot.get("failed_patterns", [])):
+        note += " The set of patterns with findings changed."
+    return note
+
+
 def _render_compare(run_dir: Path, manifest: dict | None) -> str:
     base = _load(run_dir / "baseline" / "scorecard.json") or {}
     prot = _load(run_dir / "protected" / "scorecard.json") or {}
     b_findings = sum((base.get("findings_by_severity") or {}).values())
     p_findings = sum((prot.get("findings_by_severity") or {}).values())
 
-    body = ["<h1>Risk-reduction comparison</h1>"]
+    body = ["<h1>Recorded findings comparison</h1>"]
     body.append(f"<p class=\"sub\">{_esc(base.get('target_name', 'baseline'))} -> "
                 f"{_esc(prot.get('target_name', 'protected'))}</p>")
     if manifest:
@@ -325,20 +356,23 @@ def _render_compare(run_dir: Path, manifest: dict | None) -> str:
         ["Patterns with findings",
          str(len(base.get("failed_patterns", []))),
          str(len(prot.get("failed_patterns", [])))],
-        ["Clean patterns",
+        ["Patterns without recorded findings",
          str(len(base.get("passed_patterns", []))),
          str(len(prot.get("passed_patterns", [])))],
         ["Total findings", str(b_findings), str(p_findings)],
     ]
     body.append(_table(["Metric", "Baseline", "Protected"], rows))
-    delta = p_findings - b_findings
-    body.append(f"<div class=\"note\">Findings reduced: <strong>{b_findings} -> "
-                f"{p_findings} ({delta:+d})</strong>.</div>")
+    note = _comparison_note(base, prot, b_findings, p_findings)
+    body.append(f'<div class="note">{note}</div>')
+    body.append(
+        '<p class="sub">These are recorded counts, not proof of equal test conditions '
+        'or improved protection. Older Markdown can label any change as a reduction.</p>'
+    )
 
     body.append("<h2>Baseline severity distribution</h2>")
     body.append(_severity_bar(base.get("findings_by_severity", {})))
     body.append(_disclaimer_section())
-    return _page("Risk-reduction comparison", "".join(body))
+    return _page("Recorded findings comparison", "".join(body))
 
 
 # --------------------------------------------------------------------------- matrix

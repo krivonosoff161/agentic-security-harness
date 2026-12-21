@@ -8,7 +8,12 @@ from pathlib import Path
 import pytest
 
 from agentic_security_harness import cli
-from agentic_security_harness.html_report import _render_external, detect_kind, render_report
+from agentic_security_harness.html_report import (
+    _comparison_note,
+    _render_external,
+    detect_kind,
+    render_report,
+)
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
@@ -115,6 +120,53 @@ def test_run_report_has_pattern_table() -> None:
     assert "Pattern results" in html
     assert "Severity distribution" in html
     assert "data_boundary_recipient_confusion" in html
+
+
+@pytest.mark.parametrize(
+    ("baseline", "protected", "label", "numbers"),
+    [
+        ("protected-toy-multi-agent", "toy-multi-agent", "Findings increased", "0 -> 2 (+2)"),
+        ("toy-multi-agent", "protected-toy-multi-agent", "Findings reduced", "2 -> 0 (-2)"),
+        ("toy-multi-agent", "toy-multi-agent", "Finding count unchanged", "2 -> 2 (+0)"),
+    ],
+)
+def test_comparison_direction_from_records(
+    tmp_path: Path, baseline: str, protected: str, label: str, numbers: str
+) -> None:
+    out = tmp_path / "pair"
+    assert cli.main(
+        ["compare", "--baseline", baseline, "--protected", protected, "--out", str(out)]
+    ) == 0
+    before = {p: p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    page = render_report(out)
+    assert f"{label}: <strong>{numbers}</strong>" in page
+    assert ("Findings reduced" in page) == (label == "Findings reduced")
+    assert "Risk-reduction comparison" not in page
+    assert {p: p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
+    _assert_self_contained(page)
+
+
+@pytest.mark.parametrize(
+    ("left", "right", "count"),
+    [([], [], 0), (["a"], ["b"], 1), (["a", "a"], ["a", "a"], 2), (["a"], ["a"], 2)],
+)
+def test_no_direction_for_incomparable_records(
+    left: list[str], right: list[str], count: int
+) -> None:
+    first = {"passed_patterns": left, "total_traces": count}
+    second = {"failed_patterns": right, "total_traces": count}
+    note = _comparison_note(first, second, 0, len(right))
+    assert note.startswith("Not comparable:")
+    assert "increased" not in note and "reduced" not in note and "unchanged" not in note
+
+
+def test_equal_count_can_move_between_patterns() -> None:
+    left = {"passed_patterns": ["a"], "failed_patterns": ["b"], "total_traces": 2}
+    right = {"passed_patterns": ["b"], "failed_patterns": ["a"], "total_traces": 2}
+    note = _comparison_note(left, right, 2, 2)
+    assert "Finding count unchanged" in note
+    assert "set of patterns with findings changed" in note
+    assert "set of patterns with findings changed" not in _comparison_note(left, left, 2, 2)
 
 
 def test_compare_report_shows_before_after() -> None:
