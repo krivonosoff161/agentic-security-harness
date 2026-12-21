@@ -1,0 +1,313 @@
+{
+  "harness": "1.14.2",
+  "pyrit": "1.2.1",
+  "opentelemetry": "1.46.2",
+  "cases": [
+    {
+      "case": "success",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "denied",
+      "complete": true,
+      "invoked": false,
+      "replayed": false,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "deny",
+          "entries": 0,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "not_observed"
+        }
+      ]
+    },
+    {
+      "case": "failed",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "case": "missing_call",
+      "complete": false,
+      "invoked": null,
+      "replayed": null,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "case": "missing_status",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "case": "unconfirmed_denial",
+      "complete": false,
+      "invoked": null,
+      "replayed": null,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "deny",
+          "entries": 0,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "case": "failed_after_lookup",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 0,
+          "value": "no_return",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "case": "unexpected_result",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "mismatch",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "missing_identity",
+      "complete": false,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "case": "retry",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "error"
+        },
+        {
+          "call": "attempt:2",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "retry_missing_span",
+      "complete": false,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "error"
+        },
+        {
+          "call": "attempt:2",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "case": "denial_after_success",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "ok"
+        },
+        {
+          "call": "attempt:2",
+          "decision": "deny",
+          "entries": 0,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "not_observed"
+        }
+      ]
+    },
+    {
+      "case": "unbound_retry",
+      "complete": false,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "error"
+        },
+        {
+          "call": "attempt:2",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "unknown"
+        }
+      ]
+    },
+    {
+      "case": "wrong_key",
+      "complete": true,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "mismatch",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "missing_then_error",
+      "complete": false,
+      "invoked": true,
+      "replayed": true,
+      "attempts": [
+        {
+          "call": "attempt:1",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 1,
+          "returns": 1,
+          "value": "matched",
+          "status": "unknown"
+        },
+        {
+          "call": "attempt:2",
+          "decision": "allow",
+          "entries": 1,
+          "lookups": 0,
+          "returns": 0,
+          "value": "no_return",
+          "status": "error"
+        }
+      ]
+    }
+  ],
+  "reused_id": {
+    "invoked": true,
+    "replayed": true,
+    "by_call": null,
+    "by_dispatch_span": [false, true]
+  }
+}

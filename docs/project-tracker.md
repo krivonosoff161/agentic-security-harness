@@ -1,5 +1,13 @@
 # Project tracker
 
+## Optional source example: Gateway and PyRIT
+
+The [reproduction guide](../examples/pyrit-gateway/README.md) separates Gateway
+authorization, named invocation, attempt status and the expected synthetic return.
+The [matrix](../examples/pyrit-gateway/expected.json) includes retries, incomplete
+observations and a wrong result despite an OK status. This Windows example is not
+a change to the installed package or a general verifier of external effects.
+
 ## Published 1.14.2 and optional Action Authority integration
 
 The current published package is **1.14.2**.

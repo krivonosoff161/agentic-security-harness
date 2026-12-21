@@ -44,6 +44,39 @@ def test_all_six_reports_cover_each_module(tmp_path: Path) -> None:
     }
 
 
+@pytest.mark.parametrize(
+    "identity",
+    ["tests/source_examples/test_alpha.py", r"tests\source_examples\test_alpha.py",
+     "tests.source_examples.test_alpha"],
+)
+def test_nested_skip_needs_a_pass_from_the_exact_module(tmp_path: Path, identity: str) -> None:
+    base = [_case("test_alpha", "test_one"), _case("test_beta", "test_two")]
+    reports, tests = _reports(tmp_path, [base] * 6)
+    nested = tests / "source_examples"
+    nested.mkdir()
+    (nested / "test_alpha.py").touch()
+    with pytest.raises(ValueError, match="test modules without passing cases"):
+        verify_coverage(reports, tests)
+    (reports / REPORTS[0]).write_text(
+        f'<testsuite><testcase classname="" name="{identity}"><skipped/></testcase></testsuite>',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="skipped modules never passed"):
+        verify_coverage(reports, tests)
+    (reports / REPORTS[-1]).write_text(
+        "<testsuite>" + _case("source_examples.test_alpha", "test_one") + "</testsuite>",
+        encoding="utf-8",
+    )
+    assert verify_coverage(reports, tests) == {"reports": 6, "passed_nodes": 3, "modules": 3}
+
+
+def test_unknown_nested_module_is_not_a_pass_for_a_top_level_module(tmp_path: Path) -> None:
+    cases = [_case("test_alpha", "test_one"), _case("test_beta", "test_two")]
+    reports, tests = _reports(tmp_path, [cases + [_case("source_examples.test_alpha", "x")]] * 6)
+    with pytest.raises(ValueError, match="unknown test module"):
+        verify_coverage(reports, tests)
+
+
 def test_missing_report_rejected(tmp_path: Path) -> None:
     reports, tests = _reports(tmp_path, [[_case("test_alpha", "test_one")]] * 6)
     (reports / REPORTS[-1]).unlink()

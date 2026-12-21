@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project aims to follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Add an optional [PyRIT Gateway example](examples/pyrit-gateway/README.md) with
+  replay, per-attempt status checks and a synthetic return oracle. No new base
+  dependency, package release or change to Gateway policy.
+
 ## [1.14.2] - 2026-10-17
 
 Published patch with an optional, separately owned Action Authority integration.
