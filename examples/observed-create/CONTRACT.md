@@ -1,0 +1,16 @@
+# two-slot/2
+
+Version 2 distinguishes an unavailable return from proof of failure. On an observed creation with no return, the status remains `effect_despite_return`, and the CLI, summary and page state that the return is unknown. A callback that explicitly reports refusal is recorded differently. Do not repeat an ambiguous operation.
+
+The reader accepts only `two-slot/1` and `two-slot/2` openings. It checks the original views before displaying any correction. For an old lost return, the CLI supplies corrected wording and a `legacy_note`; the original JSON and HTML are not rewritten. Read old HTML with this caveat. The version is part of the comparison key. Cross-version comparison is refused, not treated as an improvement. Upgrade the reader first and keep old data.
+
+Python 3.11+ standard library. The entry points are [observe.py](observe.py) and [my_example.py](my_example.py); both call [probe.py](probe.py) with a static [Host](fixtures.py) registry. [observed.py](observed.py) evaluates observed-create/1 without running a host. The projection in [README.md](README.md) is a human procedure; the canonical executable assertions are in [test_observe.py](test_observe.py).
+
+* `opening.json`: fresh run key and 128-bit random nonce, mode, host name and revision, planned target and initial slot hashes, synthetic authority and a read before invocation. The expected content and scope come from the caller, not from the return. The synthetic grant is not an authenticated user permission.
+* `slots/report.txt` and `slots/sibling.txt`: the only two observable objects. Each is absent or at most 64 KiB, single-link, ordinary. Unexpected entries are rejected. The target starts absent. Synthetic seeds and targets are retained. The host can see the same process and operating system; separation assumes cooperative code.
+* `record.json`: hash of the opening, attempted call, return and claimed result, after-sample or explicit absence, derived summary. `summary.json` and `report.html` are checked against the derived view. `complete.sha256` is written last. No complete seal means partial, not permission to resend. A partial write may also prevent parsing; that is an error, not success.
+* Normalised count `host_calls` counts host invocation attempts, not successful writes. `slots_checked` is the number compared for the original time window. Missing observation is never promoted by later inspection. SHA-256 is for drift detection, not identity, signature or proof against coordinated replacement.
+
+Modes: `actual` calls the registered host, `withheld` denies and never invokes it, `lost-return` suppresses the response, `missed-read` omits the second reading, and `interrupt` stops before the receipt. An unexpected host exception is treated as an unknown response; the reader still tries to observe the slots. No mode issues a retry.
+
+The local registry must identify the exact name and revision. It is not a signed build inventory. Consumers must read `verdict` and `status`, not merely a process exit or the host's `claim`. There is no import path from legacy Harness reports: those contain no equivalent proof of before and after. Keep legacy results as-is. The examples have no effect outside the two slots by design; no such promise applies to a user-supplied Python callback.

@@ -188,7 +188,7 @@ def test_context_consent_publisher_refuses_invalid_generation(tmp_path: Path) ->
         write_context_consent_artifacts(out, summary)
 
     assert not out.exists()
-    assert list(tmp_path.glob(".context-consent-invalid-publication.ash-staging-*")) == []
+    assert not list(tmp_path.iterdir())
 
 
 def test_context_consent_rejects_self_consistent_claim_contract_rewrite(

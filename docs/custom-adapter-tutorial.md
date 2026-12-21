@@ -120,6 +120,10 @@ binds the JSON/Markdown evidence artifacts. HTML is rendered from the validated
 bundle but is not itself manifest-hashed; rendering refuses an invalid input bundle.
 This is a local adapter demonstration, not evidence about a real agent or provider.
 
+To check an adapter's claim against stored state, try the
+[recipient delivery example](../examples/verify_recipient_effect.md). It exercises
+one seed case, changes a single permission and shows how a clean report can be wrong.
+
 ## Adapter checklist
 
 Before an adapter is considered reviewable:

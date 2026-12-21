@@ -12,7 +12,7 @@
   },
   "extension_sdk_contract": {
     "path": "schemas/extension-sdk.v1.manifest.json",
-    "sha256": "183f64bcde056a2d5025f05879197adbac7470f55e3eece37b1516767e8b7992"
+    "sha256": "495bb26f59d8cb977e1f5a8c2d53d1bed34f19e05e38e431fd7c7c92753340bd"
   },
   "generator": {
     "path": "tools/corpus_pack_contracts.py",
@@ -53,7 +53,7 @@
     },
     {
       "path": "src/agentic_security_harness/safe_io.py",
-      "sha256": "98f2c61a8bb30b0a30729b45085c255bb7d5c1d391111fb140008187fef4d07e"
+      "sha256": "bdc57c02ae84260c09cc54c9cc9f7478a545a9faf52ec219f2f8b0774aed2eac"
     }
   ],
   "schema_version": "harness-corpus-pack-contract-manifest-v1.0",
