@@ -217,6 +217,23 @@ def test_require_fresh_output_dir_rejects_file_and_nonempty_dir(tmp_path: Path) 
         require_fresh_output_dir(nonempty)
 
 
+@pytest.mark.parametrize("name_length", [8, 96])
+def test_public_staging_name_and_abort_cleanup(tmp_path: Path, name_length: int) -> None:
+    final = tmp_path / ("r" * name_length)
+    with pytest.raises(RuntimeError, match="intentional abort"):
+        with staged_evidence_bundle(final) as staging:
+            assert staging.parent == final.parent
+            assert is_staging_path(staging)
+            assert not final.exists()
+            if os.name == "nt":
+                # One label character, the staging marker and a full UUID.
+                assert len(staging.name) == len(".s.ash-staging-") + 32
+            else:
+                assert staging.name.startswith(f".{final.name}.ash-staging-")
+            raise RuntimeError("intentional abort")
+    assert not list(tmp_path.iterdir())
+
+
 def test_staged_evidence_bundle_hides_partial_output_until_publish(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
@@ -263,7 +280,7 @@ def test_staged_evidence_bundle_cleans_failed_generation(
             write_text_artifact(staging / "partial.txt", "partial\n")
 
     assert not final.exists()
-    assert list(tmp_path.glob(".bundle.ash-staging-*")) == []
+    assert not list(tmp_path.iterdir())
 
 
 def test_staged_evidence_bundle_rejects_nested_only_artifact_contract(

@@ -241,7 +241,10 @@ def staged_evidence_bundle(final_path: Path) -> Iterator[Path]:
 
     require_atomic_output_destination(final_path)
     final_path.parent.mkdir(parents=True, exist_ok=True)
-    staging_path = final_path.with_name(f".{final_path.name}{_STAGING_MARKER}{uuid.uuid4().hex}")
+    # On Windows, repeating the destination name can exhaust the path budget
+    # before publication. Keep the staging marker and the full random suffix.
+    label = "s" if os.name == "nt" else final_path.name
+    staging_path = final_path.with_name(f".{label}{_STAGING_MARKER}{uuid.uuid4().hex}")
     staging_path.mkdir(mode=0o700)
     published = False
     try:
