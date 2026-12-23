@@ -700,6 +700,31 @@ def test_scorecard_failed_passed_mismatch_fails(tmp_path: Path) -> None:
 # ---- comparison ------------------------------------------------------------------------
 
 
+@pytest.mark.parametrize(
+    ("baseline", "protected", "warns"),
+    [
+        ("protected-toy-multi-agent", "toy-multi-agent", True),
+        ("toy-multi-agent", "toy-multi-agent", True),
+        ("toy-multi-agent", "protected-toy-multi-agent", False),
+    ],
+)
+def test_legacy_comparison_label_warning_preserves_artifacts(
+    tmp_path: Path, baseline: str, protected: str, warns: bool
+) -> None:
+    report = tmp_path / "comparison"
+    assert cli.main(
+        ["compare", "--baseline", baseline, "--protected", protected, "--out", str(report)]
+    ) == 0
+    before = {p: p.read_bytes() for p in report.rglob("*") if p.is_file()}
+    result = validate_path(report)
+    assert result.ok and result.integrity_ok
+    assert any("legacy 'Findings reduced' label" in msg for msg in result.warnings) == warns
+    assert {p: p.read_bytes() for p in report.rglob("*") if p.is_file()} == before
+    summary = report / "comparison.md"
+    summary.write_bytes(summary.read_bytes() + b"Unverified claim.\n")
+    assert not validate_path(report).ok
+
+
 def test_comparison_reduction_numbers_wrong_fails(tmp_path: Path) -> None:
     comp = _copy("comparison-report", tmp_path)
     text = (comp / "comparison.md").read_text(encoding="utf-8")

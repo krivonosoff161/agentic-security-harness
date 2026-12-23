@@ -6188,6 +6188,14 @@ def _validate_comparison_md(
         result._err(f"{rel}: does not match the comparison rebuilt from the scorecards")
     b_total = sum(base_card.findings_by_severity.values())
     p_total = sum(prot_card.findings_by_severity.values())
+    # Preserve the exact legacy projection, but do not imply a reduction when the
+    # recorded finding count stayed the same or increased. This is a read-only
+    # warning; it neither accepts another Markdown format nor modifies artifacts.
+    if actual.replace("\r\n", "\n") == expected.replace("\r\n", "\n") and p_total >= b_total:
+        result._warn(
+            f"{rel}: legacy 'Findings reduced' label does not describe the recorded "
+            f"count: {b_total} -> {p_total} ({p_total - b_total:+d})"
+        )
     # The delta is signed (negative = reduction); tolerate either sign so a worse-than-
     # baseline comparison (more findings) is validated, not rejected as malformed.
     match = re.search(r"Findings reduced:\s*(\d+)\s*->\s*(\d+)\s*\(([+-]?\d+)\)", actual)
