@@ -129,6 +129,10 @@ session: even if a write already happened, later calls cannot silently retry it.
 After closing or failing, the session cannot resume. Its result record describes
 authorization and effects, not the correctness of report counts.
 
+[Harness 1.15.0](releases/v1.15.0.md) uses `pydantic-ai-slim==2.82.0`.
+Use a separate environment and the wheel, examples and verification locks
+from the same revision. Instructions below marked 1.14.2 apply only to that version.
+
 The published 1.14.2 optional bridge pins `pydantic-ai-slim==2.55.0`, with a separate
 Windows x64 / Python 3.11 hash-locked environment in
 `requirements/verification/pydantic-ai-windows-py311.txt`. It is not a base Harness

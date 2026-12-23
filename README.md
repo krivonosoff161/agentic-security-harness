@@ -18,9 +18,15 @@ one.
 In plain English: it turns “the agent behaved unsafely” into evidence you can replay,
 validate, compare, and review.
 
-Install [Harness 1.14.2](docs/releases/v1.14.2.md) with
-`python -m pip install agentic-security-harness==1.14.2`.
+The source version is [Harness 1.15.0](docs/releases/v1.15.0.md). Verify the
+[release records](https://github.com/krivonosoff161/agentic-security-harness/releases)
+and index availability before installing that version; otherwise use a verified
+local build. The historically verified [1.14.2 package](docs/releases/v1.14.2.md)
+remains a rollback target (`python -m pip install agentic-security-harness==1.14.2`).
 The [quickstart](#quickstart) runs without an approval service.
+
+Version 1.15.0 adds `ash validate PATH --require-artifacts`, absent in 1.14.2.
+Keep 1.15.0 separate from Authority 0.4.0 extras.
 
 If your application needs a signed decision before it creates a file, install
 `python -m pip install "agentic-action-authority[harness]==0.4.0"`.
@@ -53,7 +59,7 @@ permission preview, separate jobs, restart inspection, content-free quality
 status and an optional Pydantic AI bridge around the writer. A verified first
 document can feed a second job only as untrusted data under unchanged host
 policy. Exact host-declared criteria are not a claim of factual correctness.
-The current 1.14.2 package is on PyPI. See its [release record](docs/releases/v1.14.2.md)
+The historically verified 1.14.2 package is on PyPI. See its [release record](docs/releases/v1.14.2.md)
 for exact subjects and the status of each verification gate; model-task quality
 and independent human review are separate from package publication.
 
@@ -155,7 +161,7 @@ estimate, an autonomous-agent demonstration or an independent human audit.
   The earlier eight-call result is preserved separately in the report.
 
 **Package versus research evidence:** the study used exact installed **1.6.0**
-subjects, while the current published package is **1.14.2**. The prompt helper,
+subjects, while the historically verified published package is **1.14.2**. The prompt helper,
 corpus and observations are repository-owned evidence, not evidence that the
 1.7.0, 1.7.1, 1.8.0, 1.9.0, 1.9.1, 1.10.1, 1.11.0, 1.12.0, 1.13.0, 1.13.1, 1.14.0 or 1.14.1 wheel
 was used in those model calls. See

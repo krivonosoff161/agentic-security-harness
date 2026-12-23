@@ -25,6 +25,8 @@ supported combination with either extra in Authority 0.4.0; the resolver
 rejects it. Do not force installation with `--no-deps`. `pip check` checks
 package metadata, not execution of an adapter, an approval, or a file effect.
 Omit both extras for the standalone approval core.
+[Harness 1.15.0](releases/v1.15.0.md) is not compatible
+with either Authority 0.4.0 extra; keep the two environments separate.
 
 Neither installation signs a request. The host chooses the path and verifies
 the decision; the adapter can create a new file, not overwrite an existing one.

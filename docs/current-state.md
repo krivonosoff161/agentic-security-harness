@@ -1,8 +1,15 @@
 # Current state
 
-## Current PyPI release — 1.14.2
+## Source version - 1.15.0
 
-The current published package is **1.14.2**. Its exact tag
+[Version notes](releases/v1.15.0.md) describe strict input presence checks,
+recorded finding comparisons and the optional bridge. This source record does not
+establish publication; check the [release records](https://github.com/krivonosoff161/agentic-security-harness/releases)
+and exact index receipts. Authority 0.4.0 extras require Harness 1.14.2.
+
+## Verified historical PyPI release — 1.14.2
+
+The historically verified published package is **1.14.2**. Its exact tag
 `add81efaad40bf4ff9643a415058b6d912ed36ea` built the wheel and sdist
 in successful four-job run `39062758733`; TestPyPI `39063210754` passed
 three jobs. PyPI `39063481449` uploaded matching subjects and passed Linux

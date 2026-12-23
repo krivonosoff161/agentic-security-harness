@@ -10,7 +10,7 @@ a change to the installed package or a general verifier of external effects.
 
 ## Published 1.14.2 and optional Action Authority integration
 
-The current published package is **1.14.2**.
+The historically verified published package is **1.14.2**. See the [source and release notes](releases/v1.15.0.md) for the later version; this tracker preserves exact publication receipts.
 The [integration guide](action-authority-integration.md) records the optional
 separately owned approval product. The immutable 1.14.2 tag locked
 `4950321cda5c3f71b460cb4d35ec45073bc38449`; the later current-main

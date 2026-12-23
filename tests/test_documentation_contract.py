@@ -95,7 +95,11 @@ def test_current_onboarding_separates_published_runtime_from_repository_evidence
     source_version = tomllib.loads(_read("pyproject.toml"))["project"]["version"]
     # Current package publication is distinct from immutable 1.6.0 model evidence.
     version = "1.14.2"
-    assert source_version == "1.14.2"
+    assert source_version == "1.15.0"
+    assert source_version != version
+    candidate = _read(f"docs/releases/v{source_version}.md")
+    assert "Status: **source record, not a publication receipt**" in candidate
+    assert f"docs/releases/v{source_version}.md" in _read("README.md")
     publication = _read("docs/releases/v1.14.2.md")
     assert "status: **published on testpypi and pypi**" in publication.lower()
     assert "39063481449" in publication and "39063673573" in publication
@@ -123,7 +127,7 @@ def test_current_onboarding_separates_published_runtime_from_repository_evidence
         ), path
         assert "repository-owned" in text, path
     status = _read("docs/current-state.md")
-    assert f"## Current PyPI release — {version}" in status
+    assert f"## Verified historical PyPI release — {version}" in status
     assert "39063481449" in status and "failed overall" in status
     assert "39063673573" in status and "passed all seven jobs" in status
     assert "Current release reviewed: 2026-10-18" in status
@@ -222,7 +226,7 @@ def test_v1101_publication_preserves_failed_v110_tag_and_model_boundary() -> Non
     assert "not a replay of the six local model replies" in publication
     assert "immutable failed tag" in failed_tag
     assert "No TestPyPI or PyPI upload occurred" in failed_tag
-    assert "Distribution version: **1.14.2**" in description
+    assert "Distribution version: **1.15.0**" in description
     assert "ControlledFileSession" in description
     for path in ("README.md", "docs/getting-started.md"):
         assert "python -m pip install agentic-security-harness==1.14.2" in _read(path)
@@ -265,11 +269,11 @@ def test_v1120_publication_binds_subjects_without_semantic_overclaim() -> None:
                    "exits 2", "untrusted data", "same unchanged configuration"):
         assert marker in guide
     assert "checked` never proves semantic correctness" in guide
-    assert "Distribution version: **1.14.2**" in description
-    assert "agentic-security-harness==1.14.2" in description
+    assert "Distribution version: **1.15.0**" in description
+    assert "agentic-security-harness==1.15.0" in description
     document_link = (
         "https://github.com/krivonosoff161/agentic-security-harness/"
-        "blob/v1.14.2/docs/document-workflow.md"
+        "blob/v1.15.0/docs/document-workflow.md"
     )
     assert document_link in description
     assert "python -m pip install agentic-security-harness==1.14.2" in guide
@@ -283,7 +287,7 @@ def test_v1120_publication_binds_subjects_without_semantic_overclaim() -> None:
         assert location in notes
     readme = _read("README.md")
     assert "1.14.0" in readme
-    assert "current published package is **1.14.2**" in readme
+    assert "historically verified published package is **1.14.2**" in readme
 
 
 def test_v1130_publication_binds_new_subjects_without_rewriting_prior_evidence() -> None:
@@ -1812,7 +1816,7 @@ def test_v151_publication_docs_bind_current_release_and_preserve_failures() -> N
         assert marker in notes
     readme = _read("README.md")
     assert "1.14.0" in readme
-    assert "current published package is **1.14.2**" in readme
+    assert "historically verified published package is **1.14.2**" in readme
     assert "agentic-security-harness==1.14.2" in readme
     assert "agentic-security-harness[all]==1.14.2" in readme
     assert "agentic-llm-router==0.2.1" in readme

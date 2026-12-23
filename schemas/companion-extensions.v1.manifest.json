@@ -52,7 +52,7 @@
     },
     "test": {
       "path": "tests/test_ecosystem_integration_candidate.py",
-      "sha256": "3febf31902afc5925810653c1daee1704fe3291da37c6f558bc0ca1befcc0785"
+      "sha256": "8ae08278249e2c1762123a4800d4bd9a3e95ec7755ccf1d58fab1c4751256eae"
     },
     "wheelhouse_smoke": {
       "path": "tools/optional_wheelhouse_smoke.py",
@@ -60,7 +60,7 @@
     },
     "workflow": {
       "path": ".github/workflows/ecosystem-integration.yml",
-      "sha256": "822583a4b1fe2f6f6d88b041d34cba8f819f2aba2d5b5e043d36b63a155c2b4e"
+      "sha256": "7a41083c7d2ded63ccba5b1db665917e3ae7d3f6d96eb8f35c31bf91f98c012d"
     }
   },
   "integration_model": "explicit_normalized_digest_bound_outputs",

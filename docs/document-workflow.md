@@ -654,6 +654,10 @@ text and no model or provider calls.
 
 ## One optional framework, not another protection layer
 
+[Harness 1.15.0](releases/v1.15.0.md) uses `pydantic-ai-slim==2.82.0`.
+Use a separate environment and the wheel, examples and verification locks
+from the same revision. Instructions below marked 1.14.2 apply only to that version.
+
 Published 1.14.2 has a `document-agent` extra pinned to
 `pydantic-ai-slim==2.55.0`, with matching graph/pricing dependencies and platform
 locks. Historical 1.14.1 instead pins `pydantic-ai-slim==2.54.0`;

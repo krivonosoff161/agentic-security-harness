@@ -142,6 +142,8 @@ def test_comparison_direction_from_records(
     assert f"{label}: <strong>{numbers}</strong>" in page
     assert ("Findings reduced" in page) == (label == "Findings reduced")
     assert "Risk-reduction comparison" not in page
+    assert "Legacy Markdown, including newly generated files" in page
+    assert "uses reduction wording without a comparability check" in page
     assert {p: p.read_bytes() for p in out.rglob("*") if p.is_file()} == before
     _assert_self_contained(page)
 

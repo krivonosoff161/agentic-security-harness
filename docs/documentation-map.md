@@ -2,7 +2,7 @@
 
 > Generated from `ecosystem/document-policy.json` and the current documentation tree.
 
-The registry classifies **204** current documentation artifacts.
+The registry classifies **205** current documentation artifacts.
 
 | Role | Files |
 |---|---:|
@@ -10,7 +10,7 @@ The registry classifies **204** current documentation artifacts.
 | `component-owned` | 129 |
 | `current-snapshot` | 2 |
 | `generated` | 11 |
-| `historical` | 27 |
+| `historical` | 28 |
 | `research` | 31 |
 | `superseded` | 3 |
 
