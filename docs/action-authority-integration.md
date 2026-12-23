@@ -10,7 +10,22 @@ python -m pip install "agentic-action-authority[harness]==0.4.0"
 python -m pip check
 ```
 
-The extra selects Harness 1.14.2. Omit `[harness]` for the approval core alone.
+The `harness` extra selects Harness 1.14.2. The `agent-framework` extra in
+Action Authority 0.4.0 also requires exactly Harness 1.14.2 and
+`agent-framework-core==1.23.0`. To use both integrations in the same clean
+Python 3.11 environment, install:
+
+```console
+python -m pip install "agentic-action-authority[harness,agent-framework]==0.4.0"
+python -m pip check
+```
+
+Keep these published pins together. A different Harness version is not a
+supported combination with either extra in Authority 0.4.0; the resolver
+rejects it. Do not force installation with `--no-deps`. `pip check` checks
+package metadata, not execution of an adapter, an approval, or a file effect.
+Omit both extras for the standalone approval core.
+
 Neither installation signs a request. The host chooses the path and verifies
 the decision; the adapter can create a new file, not overwrite an existing one.
 For Agent Framework, use the [separate extra and supported platforms](https://github.com/krivonosoff161/agentic-action-authority/blob/89a031422520a7539d367fbbe9fbf3fde0a36a7b/docs/releases/v0.4.0.md).
