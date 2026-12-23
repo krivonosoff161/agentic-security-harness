@@ -33,7 +33,7 @@
   },
   "bundle_validator": {
     "path": "src/agentic_security_harness/validation.py",
-    "sha256": "8159a83f08a8b39819b8fca8f3c2c65aa9544f94bdea809d8e5bb76732827330"
+    "sha256": "c4121a8dde1e462b7e96a8d974d963a388923f8cbee9c735ed42919c61249f61"
   },
   "public_api": {
     "path": "src/agentic_security_harness/__init__.py",
