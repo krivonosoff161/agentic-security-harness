@@ -4,7 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project aims to follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.15.0] - 2026-12-21
+
+[Source and release notes](docs/releases/v1.15.0.md), not a publication record.
+
+- Distinguish an empty validation from a successful check. Use
+  `--require-artifacts` to fail when there is nothing to validate.
+- Show the direction of recorded finding counts in the HTML comparison and
+  flag pattern sets that cannot support a comparison.
+  Legacy Markdown always uses reduction wording and does not check pattern-set
+  comparability; use the signed difference and HTML. See the version notes for
+  the 1.14.2 validator compatibility constraint.
+- Shorten temporary paths when staging evidence on Windows.
+- Update the optional Pydantic AI integration to 2.82.0 and refresh its locks,
+  tests and reference seed. The default installation does not load it.
+- Add source examples that compare a claimed write with the recipient's
+  mailbox or file contents. A missing reply need not mean a missing effect.
 
 - Add an optional [PyRIT Gateway example](examples/pyrit-gateway/README.md) with
   replay, per-attempt status checks and a synthetic return oracle. No new base

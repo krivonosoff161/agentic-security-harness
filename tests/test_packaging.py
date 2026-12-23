@@ -112,6 +112,13 @@ def test_pyproject_packaging_fields() -> None:
     assert 'requires-python = ">=3.11"' in text
 
 
+def test_pyrit_source_fixture_tracks_distribution_version() -> None:
+    # The offline scorer records gw.__version__, not a runtime dependency pin.
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]
+    expected = json.loads((ROOT / "examples/pyrit-gateway/expected.json").read_text("utf-8"))
+    assert expected["harness"] == project["version"]
+
+
 def test_current_release_source_metadata_is_synchronized() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     version_text = (ROOT / "src/agentic_security_harness/version.py").read_text("utf-8")
@@ -121,15 +128,22 @@ def test_current_release_source_metadata_is_synchronized() -> None:
 
     package_version = re.search(r'^__version__ = "([^"]+)"$', version_text, re.MULTILINE)
     assert package_version is not None
-    assert project["version"] == package_version.group(1) == "1.14.2"
+    assert project["version"] == package_version.group(1) == "1.15.0"
     assert 'Development Status :: 4 - Beta' in project["classifiers"]
-    assert 'version: "1.14.2"' in citation
+    assert 'version: "1.15.0"' in citation
     assert "date-released:" not in citation
+    assert "## [1.15.0] - 2026-12-21" in changelog
+    assert "Harness 1.15.0 source and release notes" in release_notes
+    assert "Status: **source record, not a publication receipt**" in release_notes
+    assert "--require-artifacts" in release_notes
+    assert "agentic-action-authority[harness]==0.4.0" in release_notes
+    assert "agentic-action-authority[agent-framework]==0.4.0" in release_notes
     assert "## [1.14.2] - 2026-10-17" in changelog
-    assert "Harness 1.14.2 release" in release_notes
-    assert "Status: **published on TestPyPI and PyPI**" in release_notes
-    assert "39063481449" in release_notes and "39063673573" in release_notes
-    assert "failed overall" in release_notes
+    published_1142 = (ROOT / "docs/releases/v1.14.2.md").read_text(encoding="utf-8")
+    assert "Harness 1.14.2 release" in published_1142
+    assert "Status: **published on TestPyPI and PyPI**" in published_1142
+    assert "39063481449" in published_1142 and "39063673573" in published_1142
+    assert "failed overall" in published_1142
     published_1141_notes = (ROOT / "docs/releases/v1.14.1.md").read_text(
         encoding="utf-8"
     )

@@ -366,7 +366,8 @@ def _render_compare(run_dir: Path, manifest: dict | None) -> str:
     body.append(f'<div class="note">{note}</div>')
     body.append(
         '<p class="sub">These are recorded counts, not proof of equal test conditions '
-        'or improved protection. Older Markdown can label any change as a reduction.</p>'
+        'or improved protection. Legacy Markdown, including newly generated files, '
+        'uses reduction wording without a comparability check.</p>'
     )
 
     body.append("<h2>Baseline severity distribution</h2>")
