@@ -112,6 +112,13 @@ def test_pyproject_packaging_fields() -> None:
     assert 'requires-python = ">=3.11"' in text
 
 
+def test_pyrit_source_fixture_tracks_distribution_version() -> None:
+    # The offline scorer records gw.__version__, not a runtime dependency pin.
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]
+    expected = json.loads((ROOT / "examples/pyrit-gateway/expected.json").read_text("utf-8"))
+    assert expected["harness"] == project["version"]
+
+
 def test_current_release_source_metadata_is_synchronized() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     version_text = (ROOT / "src/agentic_security_harness/version.py").read_text("utf-8")
